@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Bentang Alam Indonesia - IPAS Kelas 3</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito untuk keterbacaan ramah anak -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f0f9ff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Nunito', sans-serif;
+        }
+        /* Kustomisasi Range Slider agar mudah digeser di layar sentuh maupun desktop */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 12px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 26px;
+            width: 26px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #0284c7;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            margin-top: -7px;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        #slider-water::-webkit-slider-thumb {
+            border-color: #0d9488;
+        }
+        /* Animasi halus untuk awan dan air */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(14px); }
+        }
+        .animate-cloud {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .animate-cloud-delay {
+            animation: floatSlow 8s ease-in-out 2s infinite;
+        }
+        .transition-svg {
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- ===================================================================== -->
+    <!-- 1. HALAMAN AWAL (LANDING SCREEN)                                      -->
+    <!-- ===================================================================== -->
+    <section id="landing-screen" class="min-h-screen flex flex-col justify-between bg-gradient-to-b from-sky-500 via-sky-400 to-emerald-500 text-white p-4 sm:p-8 relative overflow-hidden">
+        <!-- Latar Belakang Dekoratif SVG Bentang Alam -->
+        <div class="absolute inset-0 pointer-events-none opacity-25">
+            <svg viewBox="0 0 1200 600" class="w-full h-full object-cover" preserveAspectRatio="none" aria-hidden="true">
+                <circle cx="1000" cy="110" r="70" fill="#fde047"/>
+                <path d="M0,450 L250,200 L480,420 L750,150 L1050,430 L1200,320 L1200,600 L0,600 Z" fill="#064e3b"/>
+                <path d="M0,500 Q300,430 600,500 T1200,480 L1200,600 L0,600 Z" fill="#047857"/>
+            </svg>
+        </div>
+
+        <!-- Header Identitas Sekolah -->
+        <header class="relative z-10 max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-5 py-3 shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-xl shadow">
+                    🌍
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-sky-100 font-semibold">Media Pembelajaran Interaktif</p>
+                    <p class="font-bold text-sm sm:text-base text-white">MIT Muhammadiyah Bandar Lampung</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900/25 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold">
+                <span>Mata Pelajaran: <strong>IPAS</strong></span>
+                <span>•</span>
+                <span><strong>Kelas 3 / Fase 3</strong></span>
+            </div>
+        </header>
+
+        <!-- Konten Utama Halaman Awal -->
+        <main class="relative z-10 max-w-4xl w-full mx-auto my-auto py-8 text-center">
+            <div class="inline-flex items-center gap-2 bg-amber-300 text-slate-900 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow mb-5">
+                <span>🧭 Eksplorasi Bentuk Permukaan Bumi</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-sm mb-4">
+                Jelajah Bentang Alam Indonesia
+            </h1>
+
+            <p class="text-base sm:text-xl text-sky-50 max-w-2xl mx-auto leading-relaxed mb-8 font-medium">
+                Mari bereksperimen mengatur ketinggian wilayah dan aliran air untuk mengamati terbentuknya pantai, dataran rendah, sungai, dataran tinggi, hingga pegunungan serta pemanfaatannya bagi kehidupan!
+            </p>
+
+            <!-- Kartu Identitas Guru & Sekolah (Wajib Tampil Jelas) -->
+            <div class="max-w-xl mx-auto bg-white text-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl border-2 border-amber-300 mb-8 text-left">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg shrink-0 font-bold">
+                            👩‍🏫
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Guru Pengampu</p>
+                            <p class="font-extrabold text-slate-900 text-base sm:text-lg">Dwi Yunita Sari</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0 font-bold">
+                            🏫
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Satuan Pendidikan</p>
+                            <p class="font-extrabold text-slate-900 text-base">MIT Muhammadiyah Bandar Lampung</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+                    <span>📚 <strong>Topik:</strong> Ragam Permukaan Bumi, Ciri & Pemanfaatan</span>
+                    <span class="bg-sky-100 text-sky-800 font-bold px-2.5 py-0.5 rounded-lg">Kelas 3 (Fase 3)</span>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Utama -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button id="btn-start-app" class="w-full sm:w-auto px-8 py-4 bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-extrabold text-lg rounded-2xl shadow-lg shadow-amber-900/20 transition flex items-center justify-center gap-3 cursor-pointer">
+                    <span>🚀 Mulai Petualangan Belajar</span>
+                </button>
+                <button id="btn-open-guide-landing" class="w-full sm:w-auto px-6 py-4 bg-white/20 hover:bg-white/30 text-white font-bold text-base rounded-2xl border border-white/40 transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>📖 Petunjuk Penggunaan</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Catatan Penyederhanaan Model Sains -->
+        <footer class="relative z-10 max-w-4xl w-full mx-auto text-center text-xs sm:text-sm text-sky-100 bg-slate-900/20 rounded-xl p-3">
+            💡 <strong>Catatan Sains:</strong> Simulasi ini merupakan <em>model pembelajaran sederhana</em> untuk membantu memahami hubungan ketinggian tempat, keberadaan air, suhu udara, dan pemanfaatan alam oleh manusia.
+        </footer>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. APLIKASI UTAMA (WORKSPACE INTERAKTIF)                              -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="hidden min-h-screen flex-col">
+        <!-- Navbar Atas -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button id="btn-back-home" title="Kembali ke Halaman Awal" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                        🏠 Awal
+                    </button>
+                    <div>
+                        <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">Jelajah Bentang Alam Indonesia</h1>
+                        <p class="text-xs text-slate-500">IPAS Kelas 3 • Ibu Dwi Yunita Sari • MIT Muhammadiyah Bandar Lampung</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <div class="bg-amber-100 border border-amber-300 text-amber-900 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                        <span>⭐ Poin Misi:</span>
+                        <span id="header-score">0</span><span>/100</span>
+                    </div>
+                    <button id="btn-open-guide-main" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs sm:text-sm transition cursor-pointer">
+                        ❓ Bantuan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Utama (4 Tahap Belajar) -->
+            <nav aria-label="Menu Pembelajaran" class="max-w-6xl mx-auto px-4 pb-2.5 pt-1 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button data-tab="lab" class="nav-tab active-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer bg-sky-600 text-white shadow-sm">
+                    <span>🔬 1. Lab Simulasi</span>
+                </button>
+                <button data-tab="materi" class="nav-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    <span>📚 2. Ringkasan Materi</span>
+                </button>
+                <button data-tab="misi" class="nav-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    <span>🎯 3. Misi Tantangan</span>
+                </button>
+                <button data-tab="refleksi" class="nav-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    <span>📝 4. Simpulan & Refleksi</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Konten Utama Berdasarkan Tab -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+            <!-- ============================================================= -->
+            <!-- TAB 1: LAB EKSPLORASI BENTANG ALAM (SIMULASI INTERAKTIF)      -->
+            <!-- ============================================================= -->
+            <section id="tab-lab" class="space-y-6">
+                <!-- Banner Instruksi Singkat -->
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">🧪</span>
+                        <div>
+                            <h2 class="font-extrabold text-sky-950 text-base sm:text-lg">Eksplorasi Hubungan Ketinggian, Aliran Air, & Bentang Alam</h2>
+                            <p class="text-xs sm:text-sm text-sky-800">Geser <strong>Ketinggian Wilayah</strong> dan <strong>Kedekatan Sumber Air</strong> di bawah ini, lalu uji rencana pemanfaatannya!</p>
+                        </div>
+                    </div>
+                    <button id="btn-reset-sim" class="shrink-0 px-3.5 py-2 bg-white hover:bg-sky-100 text-sky-800 border border-sky-300 rounded-xl text-xs font-bold transition cursor-pointer">
+                        🔄 Atur Ulang
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Kolom Kiri: Panel Kontrol Variabel (5 Kolom di Desktop) -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <!-- Kontrol 1 & 2 -->
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-6">
+                            <h3 class="font-extrabold text-slate-800 text-base border-b border-slate-100 pb-2 flex items-center gap-2">
+                                <span>🎛️ Variabel Pengendali Alam</span>
+                            </h3>
+
+                            <!-- Variabel 1: Ketinggian Wilayah -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="slider-elevation" class="font-bold text-sm text-slate-700">
+                                        1. Ketinggian Wilayah (mdpl)
+                                    </label>
+                                    <span id="val-elevation" class="bg-sky-100 text-sky-900 font-extrabold px-3 py-1 rounded-lg text-sm">
+                                        100 mdpl
+                                    </span>
+                                </div>
+                                <input id="slider-elevation" type="range" min="0" max="2500" step="50" value="100"
+                                    class="w-full bg-gradient-to-r from-amber-200 via-emerald-300 to-indigo-300 rounded-full">
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-500 mt-1.5">
+                                    <span>0 mdpl (Pesisir)</span>
+                                    <span>500 mdpl</span>
+                                    <span>2.500 mdpl (Puncak)</span>
+                                </div>
+                            </div>
+
+                            <!-- Variabel 2: Kedekatan Sumber Air / Aliran -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="slider-water" class="font-bold text-sm text-slate-700">
+                                        2. Kedekatan Sumber Air / Aliran
+                                    </label>
+                                    <span id="val-water" class="bg-teal-100 text-teal-900 font-extrabold px-3 py-1 rounded-lg text-sm">
+                                        Level 3 (Sedang)
+                                    </span>
+                                </div>
+                                <input id="slider-water" type="range" min="1" max="5" step="1" value="3"
+                                    class="w-full bg-gradient-to-r from-amber-200 via-teal-200 to-blue-400 rounded-full">
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-500 mt-1.5">
+                                    <span>1 (Kering/Jauh)</span>
+                                    <span>3 (Sedang)</span>
+                                    <span>5 (Sungai Besar/Laut)</span>
+                                </div>
+                            </div>
+
+                            <!-- Tombol Preset Cepat untuk Membantu Eksplorasi -->
+                            <div class="pt-2 border-t border-slate-100">
+                                <p class="text-xs font-bold text-slate-500 mb-2">⚡ Contoh Cepat (Klik untuk mencoba):</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button type="button" data-preset="pantai" class="preset-btn px-2.5 py-1.5 bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 rounded-lg text-xs font-bold cursor-pointer">🏖️ Pantai</button>
+                                    <button type="button" data-preset="rendah" class="preset-btn px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-bold cursor-pointer">🌾 Dataran Rendah</button>
+                                    <button type="button" data-preset="sungai" class="preset-btn px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-xs font-bold cursor-pointer">🏞️ Sungai</button>
+                                    <button type="button" data-preset="tinggi" class="preset-btn px-2.5 py-1.5 bg-lime-50 hover:bg-lime-100 text-lime-800 border border-lime-200 rounded-lg text-xs font-bold cursor-pointer">🍵 Dataran Tinggi</button>
+                                    <button type="button" data-preset="gunung" class="preset-btn px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-lg text-xs font-bold cursor-pointer">⛰️ Pegunungan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Uji Skenario Pemanfaatan (Sebab-Akibat) -->
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                            <h3 class="font-extrabold text-slate-800 text-base flex items-center gap-2">
+                                <span>🏗️ Uji Skenario Pemanfaatan Wilayah</span>
+                            </h3>
+                            <p class="text-xs text-slate-600">Pilih rencana kegiatan manusia pada bentang alam yang sedang kamu tampilkan untuk melihat dampak sebab-akibatnya:</p>
+
+                            <div>
+                                <label for="select-usage" class="sr-only">Pilih Rencana Pemanfaatan</label>
+                                <select id="select-usage" class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none font-bold text-sm text-slate-800 bg-slate-50 cursor-pointer">
+                                    <option value="padi">🌾 Pertanian Padi Sawah & Pemukiman Padat</option>
+                                    <option value="teh">🍵 Perkebunan Teh, Sayuran & Wisata Sejuk</option>
+                                    <option value="garam">⚓ Tambak Garam, Nelayan & Pelabuhan</option>
+                                    <option value="plta">⚡ Pembangkit Listrik (PLTA) & Irigasi</option>
+                                    <option value="lindung">🌲 Hutan Lindung, Konservasi & Pendakian</option>
+                                </select>
+                            </div>
+
+                            <!-- Kotak Umpan Balik Skenario -->
+                            <div id="scenario-feedback" class="p-4 rounded-xl border-2 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all">
+                                <div class="flex items-center gap-2 font-extrabold text-sm mb-1" id="scenario-status">
+                                    <span>✅ Sangat Cocok!</span>
+                                </div>
+                                <p class="text-xs sm:text-sm leading-relaxed" id="scenario-explanation">
+                                    Dataran rendah memiliki permukaan tanah yang datar dan subur sehingga sangat ideal untuk sawah irigasi dan pembangunan pemukiman penduduk.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Visualisasi Dinamis & Indikator Sains (7 Kolom di Desktop) -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Kanvas Visualisasi Interaktif SVG -->
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Bentang Alam Terbentuk:</span>
+                                    <h3 id="landform-title" class="text-xl sm:text-2xl font-extrabold text-sky-900">
+                                        Dataran Rendah
+                                    </h3>
+                                </div>
+                                <!-- Indikator Suhu & Kemiringan Otomatis -->
+                                <div class="flex items-center gap-2">
+                                    <div class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl text-center">
+                                        <p class="text-[10px] font-bold uppercase text-amber-700">Suhu Udara</p>
+                                        <p id="stat-temp" class="font-extrabold text-sm text-amber-950">27.4 °C</p>
+                                    </div>
+                                    <div class="bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl text-center">
+                                        <p class="text-[10px] font-bold uppercase text-slate-600">Bentuk Lereng</p>
+                                        <p id="stat-slope" class="font-extrabold text-sm text-slate-900">Landai / Datar</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Area SVG Dinamis -->
+                            <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-slate-200 shadow-inner bg-sky-200">
+                                <svg id="landscape-svg" viewBox="0 0 800 500" class="w-full h-full" role="img" aria-labelledby="svg-title svg-desc">
+                                    <title id="svg-title">Visualisasi Bentang Alam Interaktif</title>
+                                    <desc id="svg-desc">Gambar ilustrasi permukaan bumi yang berubah sesuai ketinggian dan kedekatan sumber air.</desc>
+
+                                    <defs>
+                                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop id="sky-top" offset="0%" stop-color="#38bdf8"/>
+                                            <stop id="sky-bottom" offset="100%" stop-color="#bae6fd"/>
+                                        </linearGradient>
+                                        <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop id="ground-top" offset="0%" stop-color="#4ade80"/>
+                                            <stop id="ground-bottom" offset="100%" stop-color="#15803d"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Langit -->
+                                    <rect width="800" height="500" fill="url(#skyGrad)"/>
+
+                                    <!-- Matahari -->
+                                    <g id="svg-sun" class="transition-svg">
+                                        <circle cx="680" cy="85" r="38" fill="#fde047" opacity="0.95"/>
+                                        <circle cx="680" cy="85" r="48" fill="#fef08a" opacity="0.35"/>
+                                    </g>
+
+                                    <!-- Awan & Kabut -->
+                                    <g id="svg-clouds" class="animate-cloud">
+                                        <path d="M130,90 Q150,65 180,75 Q205,55 235,75 Q260,80 255,105 L125,105 Q115,95 130,90 Z" fill="#ffffff" opacity="0.9"/>
+                                    </g>
+                                    <g id="svg-mist" opacity="0" class="animate-cloud-delay transition-svg">
+                                        <ellipse cx="400" cy="180" rx="340" ry="32" fill="#f8fafc" opacity="0.65"/>
+                                        <ellipse cx="250" cy="230" rx="220" ry="25" fill="#f1f5f9" opacity="0.55"/>
+                                    </g>
+
+                                    <!-- Pegunungan Latar Jauh (Muncul saat ketinggian sedang-tinggi) -->
+                                    <g id="svg-bg-mountains" class="transition-svg" opacity="0.45">
+                                        <polygon points="420,340 580,140 760,340" fill="#64748b"/>
+                                        <polygon points="550,340 690,170 820,340" fill="#475569"/>
+                                    </g>
+
+                                    <!-- Kontur Tanah Utama (Dinamis via JS) -->
+                                    <path id="svg-terrain" class="transition-svg" d="M0,330 Q250,320 500,335 T800,330 L800,500 L0,500 Z" fill="url(#groundGrad)"/>
+
+                                    <!-- Lapisan Tanah Bawah -->
+                                    <path id="svg-soil" class="transition-svg" d="M0,430 Q400,420 800,435 L800,500 L0,500 Z" fill="#78350f" opacity="0.85"/>
+
+                                    <!-- Laut / Pesisir (Muncul saat Pantai) -->
+                                    <g id="svg-sea" opacity="0" class="transition-svg">
+                                        <path d="M460,335 Q630,325 800,335 L800,500 L430,500 Z" fill="#0284c7"/>
+                                        <path d="M465,342 Q550,336 640,344 T800,342" stroke="#e0f2fe" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                        <!-- Perahu Nelayan -->
+                                        <path d="M610,332 L660,332 L650,344 L620,344 Z" fill="#f59e0b"/>
+                                        <polygon points="635,302 635,330 658,330" fill="#ffffff"/>
+                                    </g>
+
+                                    <!-- Aliran Sungai (Dinamis sesuai kedekatan air) -->
+                                    <g id="svg-river" opacity="0.85" class="transition-svg">
+                                        <path id="river-path" d="M350,328 Q390,375 330,420 T380,500 L440,500 Q395,425 435,375 T375,328 Z" fill="#0ea5e9"/>
+                                        <path d="M365,345 Q385,375 360,405" stroke="#bae6fd" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                    </g>
+
+                                    <!-- Grup Vegetasi & Aktivitas Manusia (Diisi dinamis oleh JS) -->
+                                    <g id="svg-props"></g>
+                                </svg>
+
+                                <!-- Label Keterangan Visual di Pojok Kanvas -->
+                                <div class="absolute bottom-3 left-3 right-3 bg-slate-900/75 backdrop-blur-sm text-white px-3.5 py-2 rounded-xl text-xs flex flex-wrap items-center justify-between gap-2">
+                                    <span id="visual-caption">🌱 Vegetasi: Padi, palawija, dan pohon peneduh.</span>
+                                    <span id="visual-activity" class="text-amber-300 font-bold">🏘️ Aktivitas: Pertanian & Pemukiman</span>
+                                </div>
+                            </div>
+
+                            <!-- Penjelasan Ciri & Pemanfaatan Bentang Alam Saat Ini (Aksesibilitas Teks) -->
+                            <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-lg">🔎</span>
+                                    <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">Karakteristik & Pemanfaatan Utama</h4>
+                                </div>
+                                <p id="landform-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    Dataran rendah adalah hamparan tanah luas dengan ketinggian 0–200 mdpl. Permukaannya relatif datar sehingga memudahkan pembangunan jalan, perumahan, dan lahan pertanian sawah.
+                                </p>
+                                <div class="pt-1 flex flex-wrap gap-2" id="landform-tags">
+                                    <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-700">✓ Udara hangat</span>
+                                    <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-700">✓ Tanah subur</span>
+                                    <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-700">✓ Pusat ekonomi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- TAB 2: RINGKASAN MATERI INTI (5 BENTANG ALAM)                 -->
+            <!-- ============================================================= -->
+            <section id="tab-materi" class="hidden space-y-6">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mb-1">📚 Mengenal 5 Bentuk Permukaan Bumi</h2>
+                    <p class="text-sm text-emerald-800">Permukaan bumi tidak rata, melainkan memiliki berbagai bentuk di daratan maupun perairan. Pelajari ciri-ciri dan pemanfaatannya berikut ini, lalu klik tombol <strong>"Lihat di Lab"</strong> untuk mengamatinya langsung!</p>
+                </div>
+
+                <div id="materi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Kartu materi akan dirender otomatis oleh JavaScript -->
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- TAB 3: MISI TANTANGAN EKSPLORASI                              -->
+            <!-- ============================================================= -->
+            <section id="tab-misi" class="hidden space-y-6">
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950 mb-1">🎯 Misi Tantangan Penjelajah Alam</h2>
+                        <p class="text-sm text-amber-900">Selesaikan 5 studi kasus nyata dari Ibu Dwi Yunita Sari dengan mengatur variabel yang tepat!</p>
+                    </div>
+                    <div class="bg-white px-4 py-2.5 rounded-xl border border-amber-300 shadow-sm text-center shrink-0">
+                        <p class="text-xs font-bold text-slate-500">Misi Selesai</p>
+                        <p class="text-xl font-extrabold text-amber-600"><span id="mission-completed-count">0</span> / 5</p>
+                    </div>
+                </div>
+
+                <div id="missions-container" class="space-y-4">
+                    <!-- Daftar misi interaktif akan dirender oleh JavaScript -->
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- TAB 4: SIMPULAN & REFLEKSI SINGKAT                            -->
+            <!-- ============================================================= -->
+            <section id="tab-refleksi" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl">
+                            🎓
+                        </div>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Simpulan & Refleksi Pembelajaran</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">IPAS Kelas 3 • MIT Muhammadiyah Bandar Lampung</p>
+                        </div>
+                    </div>
+
+                    <!-- Rangkuman Catatan Eksplorasi Siswa -->
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5">
+                        <h3 class="font-extrabold text-sky-950 text-base mb-2">📊 Jejak Eksplorasi Kamu Hari Ini:</h3>
+                        <ul class="space-y-2 text-sm text-sky-900">
+                            <li>• <strong>Bentang Alam yang Sudah Kamu Jelajahi di Lab:</strong> <span id="explored-list" class="font-bold text-sky-700">Dataran Rendah</span></li>
+                            <li>• <strong>Total Poin Misi Tantangan:</strong> <span id="refleksi-score" class="font-bold text-amber-700">0 / 100 Poin</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Poin Simpulan Materi -->
+                    <div class="space-y-3">
+                        <h3 class="font-extrabold text-slate-800 text-lg">💡 Intisari Pembelajaran:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <p class="font-bold text-slate-900 mb-1">1. Pengaruh Ketinggian terhadap Suhu</p>
+                                <p class="text-slate-600">Semakin tinggi suatu wilayah dari permukaan laut (mdpl), suhu udaranya semakin sejuk dan dingin. Hal ini memengaruhi jenis tanaman yang dapat tumbuh subur.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <p class="font-bold text-slate-900 mb-1">2. Keselarasan Pemanfaatan Alam</p>
+                                <p class="text-slate-600">Manusia memanfaatkan bentang alam sesuai cirinya, seperti nelayan di pantai, petani padi di dataran rendah, dan perkebunan teh di dataran tinggi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pertanyaan Refleksi Interaktif untuk Diskusi Kelas -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-4">
+                        <h3 class="font-extrabold text-amber-950 text-base">✍️ Refleksi Diri (Untuk Diskusi Bersama Ibu Dwi Yunita Sari)</h3>
+                        <div>
+                            <label for="reflection-input" class="block text-sm font-bold text-amber-900 mb-2">
+                                Bentang alam apa yang paling dekat dengan lingkungan tempat tinggalmu di Bandar Lampung, dan bagaimana masyarakat memanfaatkannya?
+                            </label>
+                            <textarea id="reflection-input" rows="3" placeholder="Tuliskan pendapatmu di sini untuk dibacakan saat diskusi kelas..."
+                                class="w-full p-3 rounded-xl border border-amber-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-amber-500"></textarea>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <button id="btn-save-reflection" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl transition cursor-pointer">
+                                💾 Simpan Catatan Refleksi
+                            </button>
+                            <span id="reflection-saved-msg" class="hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1.5 rounded-lg">
+                                ✅ Catatan siap dibacakan di kelas!
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PETUNJUK PENGGUNAAN                                             -->
+    <!-- ===================================================================== -->
+    <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-sky-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>📖 Petunjuk Petualangan Belajar</span>
+                </h3>
+                <button id="btn-close-guide" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
+            </div>
+
+            <ol class="space-y-3 text-sm text-slate-700 list-decimal list-inside">
+                <li class="p-2.5 bg-sky-50 rounded-xl">
+                    <strong>Lab Simulasi:</strong> Geser pengatur <em>Ketinggian Wilayah</em> dan <em>Kedekatan Sumber Air</em> untuk melihat perubahan bentuk bumi, suhu udara, dan tanaman secara langsung.
+                </li>
+                <li class="p-2.5 bg-emerald-50 rounded-xl">
+                    <strong>Uji Skenario:</strong> Coba pilih rencana pemanfaatan lahan (misalnya menanam padi atau teh) dan baca penjelasan ilmiah apakah rencana tersebut cocok atau berisiko.
+                </li>
+                <li class="p-2.5 bg-amber-50 rounded-xl">
+                    <strong>Misi Tantangan:</strong> Kerjakan 5 misi studi kasus untuk menguji pemahamanmu dan kumpulkan hingga 100 poin!
+                </li>
+                <li class="p-2.5 bg-slate-100 rounded-xl">
+                    <strong>Simpulan & Refleksi:</strong> Tulis hasil pengamatanmu untuk didiskusikan di kelas bersama <strong>Ibu Dwi Yunita Sari</strong>.
+                </li>
+            </ol>
+
+            <button id="btn-start-from-guide" class="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-extrabold rounded-xl transition cursor-pointer">
+                Mengerti, Ayo Mulai! 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIKA INTERAKTIF APLIKASI (JAVASCRIPT)                               -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- 1. DATA MATERI BENTANG ALAM ---
+        const LANDFORMS_DATA = {
+            pantai: {
+                id: 'pantai',
+                name: 'Pantai & Pesisir',
+                elevationRange: '0 – 50 mdpl',
+                presetElev: 0,
+                presetWater: 5,
+                badgeColor: 'bg-cyan-100 text-cyan-800',
+                icon: '🏖️',
+                desc: 'Pantai adalah wilayah perbatasan antara daratan dan lautan. Berpermukaan landai dengan tanah berpasir atau berlumpur (hutan bakau) serta berudara hangat dan berangin.',
+                ciri: ['Ketinggian 0 mdpl (sejajar permukaan laut)', 'Suhu udara hangat (28°C – 32°C)', 'Ditumbuhi pohon kelapa dan hutan bakau (mangrove)'],
+                pemanfaatan: 'Nelayan menangkap ikan, tambak garam, pelabuhan kapal, dan pariwisata bahari.'
+            },
+            rendah: {
+                id: 'rendah',
+                name: 'Dataran Rendah',
+                elevationRange: '0 – 200 mdpl',
+                presetElev: 100,
+                presetWater: 3,
+                badgeColor: 'bg-emerald-100 text-emerald-800',
+                icon: '🌾',
+                desc: 'Dataran rendah adalah hamparan tanah luas yang relatif rata pada ketinggian kurang dari 200 meter di atas permukaan laut. Tanah endapannya sangat subur.',
+                ciri: ['Permukaan tanah datar dan landai', 'Suhu udara hangat (26°C – 29°C)', 'Akses transportasi mudah dibangun'],
+                pemanfaatan: 'Pertanian padi sawah, palawija, pemukiman padat penduduk, perkantoran, dan kawasan industri.'
+            },
+            sungai: {
+                id: 'sungai',
+                name: 'Sungai & Lembah Aliran',
+                elevationRange: '0 – 800 mdpl',
+                presetElev: 250,
+                presetWater: 5,
+                badgeColor: 'bg-blue-100 text-blue-800',
+                icon: '🏞️',
+                desc: 'Sungai adalah aliran air tawar alami yang mengalir dari tempat tinggi (hulu di pegunungan) menuju tempat rendah (hilir di laut atau danau).',
+                ciri: ['Air mengalir dari hulu ke hilir', 'Bagian hulu berarus deras, bagian hilir tenang dan lebar', 'Membawa endapan lumpur subur di sekitarnya'],
+                pemanfaatan: 'Irigasi pengairan sawah, sumber air bersih, budidaya ikan keramba, jalur transportasi air, dan PLTA.'
+            },
+            tinggi: {
+                id: 'tinggi',
+                name: 'Dataran Tinggi (Plato)',
+                elevationRange: '200 – 1.000 mdpl',
+                presetElev: 700,
+                presetWater: 3,
+                badgeColor: 'bg-lime-100 text-lime-800',
+                icon: '🍵',
+                desc: 'Dataran tinggi adalah daerah datar yang terletak pada ketinggian di atas 200 hingga 1.000 mdpl. Udara di wilayah ini terasa sejuk dan segar.',
+                ciri: ['Ketinggian 200 – 1.000 mdpl', 'Suhu udara sejuk (18°C – 24°C)', 'Curah hujan cukup tinggi dan tanah vulkanik subur'],
+                pemanfaatan: 'Perkebunan teh, kopi, stroberi, sayuran (kubis, wortel), peternakan sapi perah, dan wisata agrowisata.'
+            },
+            gunung: {
+                id: 'gunung',
+                name: 'Pegunungan',
+                elevationRange: '> 1.000 mdpl',
+                presetElev: 1850,
+                presetWater: 2,
+                badgeColor: 'bg-indigo-100 text-indigo-800',
+                icon: '⛰️',
+                desc: 'Pegunungan adalah rangkaian gunung yang menjulang tinggi dengan lereng curam dan puncak yang dingin. Berfungsi penting sebagai daerah resapan air hujan.',
+                ciri: ['Ketinggian lebih dari 1.000 mdpl', 'Lereng terjal/curam dan sering berkabut', 'Suhu udara dingin (di bawah 18°C), ditumbuhi pohon pinus dan lumut'],
+                pemanfaatan: 'Hutan lindung penyimpan cadangan air, konservasi satwa, wisata pendakian, dan sumber energi panas bumi.'
+            }
+        };
+
+        // --- 2. DATA 5 MISI TANTANGAN EKSPLORASI ---
+        const MISSIONS_DATA = [
+            {
+                id: 1,
+                title: 'Misi 1: Kebun Teh & Stroberi Sejuk',
+                story: 'Ibu Dwi Yunita Sari mengajak siswa merencanakan perkebunan teh dan stroberi yang membutuhkan udara sejuk di ketinggian sekitar 600–900 mdpl. Atur simulator ke kondisi yang tepat!',
+                hint: 'Atur ketinggian antara 600 hingga 900 mdpl, dan pilih rencana "Perkebunan Teh, Sayuran & Wisata Sejuk".',
+                check: (state) => state.elevation >= 600 && state.elevation <= 900 && state.usage === 'teh',
+                successMsg: 'Hebat! Pada ketinggian 600–900 mdpl terbentuk Dataran Tinggi berudara sejuk (sekitar 20°C–22°C) yang ideal untuk tanaman teh dan stroberi.'
+            },
+            {
+                id: 2,
+                title: 'Misi 2: Sentra Nelayan & Tambak Garam',
+                story: 'Masyarakat di pesisir Lampung membutuhkan lokasi tepat untuk tambak garam yang memerlukan sinar matahari terik di tepi laut. Atur simulator hingga terbentuk wilayah Pantai!',
+                hint: 'Turunkan ketinggian hingga 0–50 mdpl dengan sumber air maksimal (Level 5), lalu pilih "Tambak Garam, Nelayan & Pelabuhan".',
+                check: (state) => state.elevation <= 50 && state.water === 5 && state.usage === 'garam',
+                successMsg: 'Tepat sekali! Pada ketinggian 0–50 mdpl di tepi laut (air level 5), wilayah pantai mendukung usaha perikanan, pelabuhan, dan tambak garam.'
+            },
+            {
+                id: 3,
+                title: 'Misi 3: Lumbung Padi & Kota Ramai',
+                story: 'Pemerintah daerah ingin membangun jalur kereta api, pemukiman warga, dan sawah irigasi yang luas di tanah datar berudara hangat. Bentang alam apa yang paling sesuai?',
+                hint: 'Atur ketinggian di kisaran 50–200 mdpl dengan air level 2–4, lalu pilih "Pertanian Padi Sawah & Pemukiman Padat".',
+                check: (state) => state.elevation >= 50 && state.elevation <= 200 && state.water >= 2 && state.water <= 4 && state.usage === 'padi',
+                successMsg: 'Luar biasa! Dataran Rendah (50–200 mdpl) memiliki permukaan rata dan suhu hangat yang memudahkan pembangunan infrastruktur dan pertanian padi.'
+            },
+            {
+                id: 4,
+                title: 'Misi 4: Irigasi Sawah & Tenaga Air',
+                story: 'Sebuah desa di ketinggian 300 mdpl memiliki aliran air yang sangat melimpah dari perbukitan. Pemanfaatan apa yang paling tepat untuk menggerakkan turbin listrik dan mengairi sawah?',
+                hint: 'Atur ketinggian sekitar 200–600 mdpl dengan kedekatan air Level 5 (Sungai), lalu pilih "Pembangkit Listrik (PLTA) & Irigasi".',
+                check: (state) => state.elevation >= 200 && state.elevation <= 600 && state.water === 5 && state.usage === 'plta',
+                successMsg: 'Cerdas! Aliran Sungai yang deras dari wilayah yang lebih tinggi dapat dimanfaatkan untuk irigasi pertanian dan Pembangkit Listrik Tenaga Air (PLTA).'
+            },
+            {
+                id: 5,
+                title: 'Misi 5: Menjaga Puncak Tetap Lestari',
+                story: 'Pada ketinggian 1.800 mdpl, lereng sangat curam dan suhu dingin. Mengapa wilayah ini tidak boleh ditebang habis untuk sawah atau perumahan padat? Pilih pemanfaatan yang paling bijak!',
+                hint: 'Geser ketinggian di atas 1.200 mdpl (Pegunungan) dan pilih "Hutan Lindung, Konservasi & Pendakian".',
+                check: (state) => state.elevation >= 1200 && state.usage === 'lindung',
+                successMsg: 'Sempurna! Pegunungan berlereng curam wajib dijaga sebagai hutan lindung untuk mencegah tanah longsor dan menyimpan cadangan air tanah.'
+            }
+        ];
+
+        // --- 3. STATE APLIKASI ---
+        const appState = {
+            elevation: 100,
+            water: 3,
+            usage: 'padi',
+            currentLandform: 'rendah',
+            exploredSet: new Set(['rendah']),
+            completedMissions: new Set(),
+            score: 0
+        };
+
+        // --- 4. REFERENSI ELEMEN DOM ---
+        const landingScreen = document.getElementById('landing-screen');
+        const mainApp = document.getElementById('main-app');
+        const guideModal = document.getElementById('guide-modal');
+
+        const sliderElevation = document.getElementById('slider-elevation');
+        const sliderWater = document.getElementById('slider-water');
+        const valElevation = document.getElementById('val-elevation');
+        const valWater = document.getElementById('val-water');
+        const selectUsage = document.getElementById('select-usage');
+
+        // --- 5. LOGIKA PENENTUAN BENTANG ALAM & VISUALISASI ---
+        function determineLandform(elev, water) {
+            if (elev <= 50 && water >= 4) {
+                return 'pantai';
+            }
+            if (elev > 1000) {
+                return 'gunung';
+            }
+            if (water === 5 && elev > 50 && elev <= 800) {
+                return 'sungai';
+            }
+            if (elev > 200 && elev <= 1000) {
+                return 'tinggi';
+            }
+            return 'rendah';
+        }
+
+        // Rumus Gradien Suhu Sederhana (Lapse Rate: turun ~0.6°C setiap naik 100 mdpl dari 28°C)
+        function calculateTemperature(elev) {
+            const temp = 28 - (elev / 100) * 0.6;
+            return temp.toFixed(1);
+        }
+
+        function updateSimulation() {
+            appState.elevation = parseInt(sliderElevation.value, 10);
+            appState.water = parseInt(sliderWater.value, 10);
+            appState.usage = selectUsage.value;
+
+            const lfKey = determineLandform(appState.elevation, appState.water);
+            appState.currentLandform = lfKey;
+            appState.exploredSet.add(lfKey);
+
+            const lfData = LANDFORMS_DATA[lfKey];
+            const tempC = calculateTemperature(appState.elevation);
+
+            // Update Label Angka Kontrol
+            valElevation.textContent = `${appState.elevation.toLocaleString('id-ID')} mdpl`;
+            const waterLabels = {
+                1: 'Level 1 (Kering)',
+                2: 'Level 2 (Jauh)',
+                3: 'Level 3 (Sedang)',
+                4: 'Level 4 (Dekat)',
+                5: 'Level 5 (Melimpah)'
+            };
+            valWater.textContent = waterLabels[appState.water];
+
+            // Update Judul & Indikator
+            document.getElementById('landform-title').textContent = `${lfData.icon} ${lfData.name}`;
+            document.getElementById('stat-temp').textContent = `${tempC} °C`;
+
+            let slopeText = 'Datar / Landai';
+            if (appState.elevation > 1000) slopeText = 'Curam / Terjal';
+            else if (appState.elevation > 200) slopeText = 'Berbukit / Tinggi';
+            document.getElementById('stat-slope').textContent = slopeText;
+
+            // Update Deskripsi & Tags
+            document.getElementById('landform-desc').textContent = lfData.desc;
+            const tagsContainer = document.getElementById('landform-tags');
+            tagsContainer.innerHTML = lfData.ciri.map(c =>
+                `<span class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-700">✓ ${c}</span>`
+            ).join('');
+
+            // Update Visual SVG Dinamis
+            renderLandscapeSVG(lfKey, appState.elevation, appState.water);
+
+            // Update Umpan Balik Skenario Pemanfaatan
+            evaluateScenario(lfKey, appState.elevation, appState.water, appState.usage);
+
+            // Update Daftar Eksplorasi di Tab Refleksi
+            updateReflectionSummary();
+        }
+
+        function renderLandscapeSVG(lfKey, elev, water) {
+            const terrain = document.getElementById('svg-terrain');
+            const sea = document.getElementById('svg-sea');
+            const river = document.getElementById('svg-river');
+            const mist = document.getElementById('svg-mist');
+            const bgMountains = document.getElementById('svg-bg-mountains');
+            const props = document.getElementById('svg-props');
+            const skyTop = document.getElementById('sky-top');
+            const groundTop = document.getElementById('ground-top');
+            const groundBottom = document.getElementById('ground-bottom');
+
+            const caption = document.getElementById('visual-caption');
+            const activity = document.getElementById('visual-activity');
+
+            // Reset visibilitas elemen opsional
+            sea.setAttribute('opacity', '0');
+            mist.setAttribute('opacity', '0');
+            bgMountains.setAttribute('opacity', '0.35');
+            skyTop.setAttribute('stop-color', '#38bdf8');
+            groundTop.setAttribute('stop-color', '#4ade80');
+            groundBottom.setAttribute('stop-color', '#15803d');
+
+            // Atur lebar & tampilan sungai berdasarkan slider air
+            if (lfKey === 'pantai') {
+                river.setAttribute('opacity', '0');
+            } else {
+                river.setAttribute('opacity', water >= 2 ? '0.9' : '0.15');
+                const scaleX = 0.4 + (water * 0.22);
+                river.setAttribute('transform', `translate(${390 * (1 - scaleX)}, 0) scale(${scaleX}, 1)`);
+            }
+
+            // Bentuk Kontur & Properti Ilustrasi sesuai Bentang Alam
+            if (lfKey === 'pantai') {
+                // Kontur landai bertemu laut
+                terrain.setAttribute('d', 'M0,310 Q240,320 480,345 L480,500 L0,500 Z');
+                groundTop.setAttribute('stop-color', '#fde68a'); // Pasir pantai
+                groundBottom.setAttribute('stop-color', '#d97706');
+                sea.setAttribute('opacity', '1');
+                bgMountains.setAttribute('opacity', '0.15');
+                caption.textContent = '🌴 Vegetasi: Pohon kelapa dan hutan bakau pesisir.';
+                activity.textContent = '⛵ Aktivitas: Nelayan, Tambak Garam & Wisata Pantai';
+
+                props.innerHTML = `
+                    <!-- Pohon Kelapa -->
+                    <path d="M120,318 Q130,260 145,225" stroke="#78350f" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <path d="M145,225 Q110,215 95,235 M145,225 Q125,195 105,205 M145,225 Q175,200 190,220 M145,225 Q180,225 195,245" stroke="#16a34a" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M230,324 Q225,275 215,245" stroke="#78350f" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <path d="M215,245 Q185,235 175,252 M215,245 Q200,220 185,228 M215,245 Q245,225 255,242" stroke="#15803d" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <!-- Gubuk Tambak / Pesisir -->
+                    <rect x="310" y="302" width="44" height="26" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+                    <polygon points="304,302 332,282 360,302" fill="#b45309"/>
+                `;
+            } else if (lfKey === 'rendah') {
+                terrain.setAttribute('d', 'M0,330 Q260,322 520,332 T800,328 L800,500 L0,500 Z');
+                caption.textContent = '🌾 Vegetasi: Hamparan sawah padi dan pepohonan rindang.';
+                activity.textContent = '🏘️ Aktivitas: Pertanian Padi & Pemukiman Penduduk';
+
+                props.innerHTML = `
+                    <!-- Petak Sawah Hijau Kekuningan -->
+                    <polygon points="60,340 240,340 210,385 30,385" fill="#a3e635" opacity="0.85"/>
+                    <line x1="50" y1="362" x2="225" y2="362" stroke="#65a30d" stroke-width="2"/>
+                    <!-- Rumah Pemukiman -->
+                    <rect x="530" y="295" width="52" height="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                    <polygon points="524,295 556,272 588,295" fill="#ef4444"/>
+                    <rect x="610" y="302" width="46" height="28" fill="#fef9c3" stroke="#cbd5e1" stroke-width="2"/>
+                    <polygon points="605,302 633,282 661,302" fill="#ea580c"/>
+                    <!-- Pohon Rindang -->
+                    <rect x="495" y="308" width="6" height="22" fill="#78350f"/>
+                    <circle cx="498" cy="298" r="18" fill="#16a34a"/>
+                `;
+            } else if (lfKey === 'sungai') {
+                terrain.setAttribute('d', 'M0,295 Q220,325 385,335 Q560,320 800,290 L800,500 L0,500 Z');
+                caption.textContent = '🌿 Vegetasi: Tanaman tepi sungai, bambu, dan lahan irigasi.';
+                activity.textContent = '⚡ Aktivitas: Irigasi Pertanian, Perikanan & PLTA';
+
+                props.innerHTML = `
+                    <!-- Jembatan & Bendungan Kecil -->
+                    <rect x="335" y="328" width="110" height="12" rx="3" fill="#475569"/>
+                    <!-- Sawah Irigasi Kiri -->
+                    <polygon points="70,325 230,335 205,375 45,365" fill="#84cc16" opacity="0.85"/>
+                    <!-- Pohon Tepi Sungai -->
+                    <rect x="570" y="285" width="7" height="24" fill="#78350f"/>
+                    <circle cx="573" cy="274" r="20" fill="#15803d"/>
+                    <rect x="630" y="280" width="7" height="24" fill="#78350f"/>
+                    <circle cx="633" cy="268" r="22" fill="#16a34a"/>
+                `;
+            } else if (lfKey === 'tinggi') {
+                // Dataran tinggi bertingkat (plato)
+                terrain.setAttribute('d', 'M0,250 Q180,235 400,245 Q620,235 800,255 L800,500 L0,500 Z');
+                groundTop.setAttribute('stop-color', '#22c55e');
+                groundBottom.setAttribute('stop-color', '#166534');
+                mist.setAttribute('opacity', '0.45');
+                caption.textContent = '🍵 Vegetasi: Perkebunan teh hijau, kopi, dan sayuran segar.';
+                activity.textContent = '🍓 Aktivitas: Perkebunan Teh, Sayuran & Wisata Sejuk';
+
+                props.innerHTML = `
+                    <!-- Barisan Kebun Teh Terasering -->
+                    <path d="M50,275 Q160,260 270,275" stroke="#15803d" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M40,305 Q160,290 285,305" stroke="#4ade80" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M510,275 Q630,260 750,275" stroke="#15803d" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M500,305 Q630,290 760,305" stroke="#4ade80" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <!-- Villa / Pondok Wisata -->
+                    <rect x="150" y="220" width="44" height="26" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                    <polygon points="144,220 172,200 200,220" fill="#0284c7"/>
+                `;
+            } else if (lfKey === 'gunung') {
+                // Puncak pegunungan curam
+                terrain.setAttribute('d', 'M0,310 L190,145 L340,265 L540,115 L800,300 L800,500 L0,500 Z');
+                skyTop.setAttribute('stop-color', '#0284c7');
+                groundTop.setAttribute('stop-color', '#166534');
+                groundBottom.setAttribute('stop-color', '#064e3b');
+                mist.setAttribute('opacity', '0.9');
+                bgMountains.setAttribute('opacity', '0.7');
+                caption.textContent = '🌲 Vegetasi: Hutan pinus lebat, cemara, dan tumbuhan pegunungan.';
+                activity.textContent = '🏕️ Aktivitas: Hutan Lindung, Resapan Air & Pendakian';
+
+                props.innerHTML = `
+                    <!-- Pohon Pinus Segitiga -->
+                    <polygon points="120,250 105,285 135,285" fill="#065f46"/>
+                    <polygon points="120,235 108,265 132,265" fill="#047857"/>
+                    <polygon points="265,220 250,255 280,255" fill="#065f46"/>
+                    <polygon points="265,205 253,235 277,235" fill="#047857"/>
+                    <polygon points="620,210 605,245 635,245" fill="#065f46"/>
+                    <polygon points="620,195 608,225 632,225" fill="#047857"/>
+                    <!-- Tenda Pendaki -->
+                    <polygon points="455,205 435,230 475,230" fill="#f59e0b"/>
+                `;
+            }
+        }
+
+        // --- 6. EVALUASI SEBAB-AKIBAT SKENARIO PEMANFAATAN ---
+        function evaluateScenario(lfKey, elev, water, usage) {
+            const box = document.getElementById('scenario-feedback');
+            const statusEl = document.getElementById('scenario-status');
+            const expEl = document.getElementById('scenario-explanation');
+
+            let level = 'good'; // good | warn | bad
+            let statusText = '';
+            let explanation = '';
+
+            if (usage === 'padi') {
+                if (lfKey === 'rendah' && water >= 2) {
+                    level = 'good';
+                    statusText = '✅ Sangat Cocok!';
+                    explanation = 'Dataran rendah (0–200 mdpl) memiliki tanah datar yang mampu menahan genangan air sawah serta suhu hangat yang mempercepat pertumbuhan padi.';
+                } else if (lfKey === 'sungai' && elev <= 400) {
+                    level = 'good';
+                    statusText = '✅ Cocok dengan Irigasi!';
+                    explanation = 'Aliran sungai yang melimpah sangat membantu pengairan sawah di lembah yang landai.';
+                } else if (lfKey === 'pantai') {
+                    level = 'bad';
+                    statusText = '❌ Tidak Disarankan!';
+                    explanation = 'Tanah pantai berpasir dan airnya asin (payau), sehingga tanaman padi tidak dapat tumbuh subur dan mudah mati.';
+                } else if (lfKey === 'gunung') {
+                    level = 'bad';
+                    statusText = '❌ Berisiko Tinggi!';
+                    explanation = 'Lereng pegunungan terlalu curam dan suhunya terlalu dingin untuk padi sawah. Pembukaan hutan di lereng curam juga memicu bencana tanah longsor.';
+                } else {
+                    level = 'warn';
+                    statusText = '⚠️ Kurang Optimal';
+                    explanation = 'Pada ketinggian ini suhu mulai sejuk dan air terbatas. Padi sawah lebih optimal ditanam di dataran rendah dengan pengairan cukup.';
+                }
+            } else if (usage === 'teh') {
+                if (lfKey === 'tinggi') {
+                    level = 'good';
+                    statusText = '✅ Sangat Cocok!';
+                    explanation = 'Dataran tinggi (200–1.000 mdpl) memiliki udara sejuk (18°C–24°C) dan tanah subur yang membuat daun teh, stroberi, dan sayuran tumbuh berkualitas tinggi.';
+                } else if (lfKey === 'gunung' && elev <= 1400) {
+                    level = 'warn';
+                    statusText = '⚠️ Cukup Cocok di Lereng Bawah';
+                    explanation = 'Tanaman teh bisa tumbuh di lereng bawah pegunungan, namun jika terlalu tinggi suhunya terlalu dingin dan berkabut tebal.';
+                } else {
+                    level = 'bad';
+                    statusText = '❌ Tidak Cocok!';
+                    explanation = 'Suhu udara di wilayah rendah/pantai terlalu panas (di atas 26°C). Tanaman teh dan stroberi membutuhkan udara pegunungan/dataran tinggi yang sejuk.';
+                }
+            } else if (usage === 'garam') {
+                if (lfKey === 'pantai') {
+                    level = 'good';
+                    statusText = '✅ Sangat Cocok!';
+                    explanation = 'Pantai memiliki akses langsung ke air laut yang asin serta panas matahari terik di dataran 0 mdpl untuk menguapkan air laut menjadi kristal garam.';
+                } else {
+                    level = 'bad';
+                    statusText = '❌ Tidak Memungkinkan!';
+                    explanation = 'Tambak garam dan pelabuhan laut hanya dapat dibuat di wilayah Pantai/Pesisir (0 mdpl) yang berbatasan langsung dengan air laut.';
+                }
+            } else if (usage === 'plta') {
+                if (water >= 4 && elev >= 150 && elev <= 1200) {
+                    level = 'good';
+                    statusText = '✅ Sangat Cocok!';
+                    explanation = 'Aliran sungai yang deras dari kemiringan dataran tinggi menghasilkan energi gerak air yang besar untuk memutar turbin PLTA dan mengairi irigasi.';
+                } else if (water <= 2) {
+                    level = 'bad';
+                    statusText = '❌ Kekurangan Sumber Air!';
+                    explanation = 'Wilayah ini terlalu kering (sumber air rendah), sehingga tidak ada aliran air yang cukup untuk irigasi maupun pembangkit listrik.';
+                } else {
+                    level = 'warn';
+                    statusText = '⚠️ Kurang Optimal';
+                    explanation = 'Pada ketinggian 0 mdpl arus air sudah terlalu tenang/datar untuk memutar turbin PLTA, meski masih bisa dipakai untuk saluran irigasi hilir.';
+                }
+            } else if (usage === 'lindung') {
+                if (lfKey === 'gunung' || elev >= 800) {
+                    level = 'good';
+                    statusText = '✅ Sangat Tepat & Bijak!';
+                    explanation = 'Menjadikan pegunungan sebagai hutan lindung menjaga akar pohon tetap mengikat tanah agar tidak longsor serta menyimpan cadangan air bersih bagi wilayah di bawahnya.';
+                } else {
+                    level = 'warn';
+                    statusText = '⚠️ Boleh, Namun Bukan Fungsi Utama';
+                    explanation = 'Kawasan konservasi tetap baik di mana saja, tetapi wilayah landai di bawah 800 mdpl umumnya lebih dimanfaatkan untuk pertanian atau pemukiman warga.';
+                }
+            }
+
+            // Terapkan gaya warna sesuai level
+            box.className = 'p-4 rounded-xl border-2 transition-all ';
+            if (level === 'good') {
+                box.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+            } else if (level === 'warn') {
+                box.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+            } else {
+                box.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+            }
+
+            statusEl.textContent = statusText;
+            expEl.textContent = explanation;
+        }
+
+        // --- 7. RENDER RINGKASAN MATERI INTI ---
+        function renderMateriCards() {
+            const container = document.getElementById('materi-grid');
+            const keys = ['pantai', 'rendah', 'sungai', 'tinggi', 'gunung'];
+
+            container.innerHTML = keys.map(key => {
+                const item = LANDFORMS_DATA[key];
+                return `
+                    <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between hover:border-sky-300 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-3xl">${item.icon}</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${item.badgeColor}">
+                                    ${item.elevationRange}
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">${item.name}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">${item.desc}</p>
+                            <div class="bg-slate-50 rounded-xl p-3 mb-3 space-y-1">
+                                <p class="text-xs font-extrabold text-slate-700">Ciri Utama:</p>
+                                <ul class="text-xs text-slate-600 list-disc list-inside space-y-0.5">
+                                    ${item.ciri.map(c => `<li>${c}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <p class="text-xs text-slate-700">
+                                <strong class="text-emerald-700">Pemanfaatan:</strong> ${item.pemanfaatan}
+                            </p>
+                        </div>
+                        <button type="button" onclick="jumpToPreset('${key}')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white font-bold text-xs sm:text-sm rounded-xl border border-sky-200 transition cursor-pointer">
+                            🔬 Coba & Amati di Lab Simulasi
+                        </button>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // --- 8. RENDER & LOGIKA MISI TANTANGAN ---
+        function renderMissions() {
+            const container = document.getElementById('missions-container');
+            container.innerHTML = MISSIONS_DATA.map(m => {
+                const isDone = appState.completedMissions.has(m.id);
+                return `
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border-2 ${isDone ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200'}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">${m.title}</h3>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${isDone ? '✅ Selesai (+20 Poin)' : '🎯 Tantangan Aktif (20 Poin)'}
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-700 mb-3">${m.story}</p>
+                        <p class="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100 mb-4">
+                            💡 <strong>Petunjuk:</strong> ${m.hint}
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs sm:text-sm rounded-xl transition cursor-pointer">
+                                🎛️ Atur di Lab Simulasi
+                            </button>
+                            <button type="button" onclick="verifyMission(${m.id})" class="px-4 py-2 ${isDone ? 'bg-emerald-600 text-white' : 'bg-amber-500 hover:bg-amber-600 text-white'} font-bold text-xs sm:text-sm rounded-xl transition cursor-pointer">
+                                ${isDone ? '🎉 Berhasil Dipecahkan!' : '🔍 Periksa Jawaban Simulasiku'}
+                            </button>
+                        </div>
+                        <div id="mission-feedback-${m.id}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.verifyMission = function(missionId) {
+            const mission = MISSIONS_DATA.find(m => m.id === missionId);
+            const fbEl = document.getElementById(`mission-feedback-${missionId}`);
+            if (!mission || !fbEl) return;
+
+            fbEl.classList.remove('hidden');
+            if (mission.check(appState)) {
+                if (!appState.completedMissions.has(missionId)) {
+                    appState.completedMissions.add(missionId);
+                    appState.score = appState.completedMissions.size * 20;
+                    document.getElementById('header-score').textContent = appState.score;
+                    document.getElementById('refleksi-score').textContent = `${appState.score} / 100 Poin`;
+                    document.getElementById('mission-completed-count').textContent = appState.completedMissions.size;
+                }
+                renderMissions();
+                const updatedFb = document.getElementById(`mission-feedback-${missionId}`);
+                updatedFb.classList.remove('hidden');
+                updatedFb.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300';
+                updatedFb.textContent = `🎉 ${mission.successMsg}`;
+            } else {
+                fbEl.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold bg-rose-100 text-rose-900 border border-rose-300';
+                fbEl.textContent = `🤔 Kondisi di Lab Simulasi saat ini (${appState.elevation} mdpl, Air Level ${appState.water}) belum sesuai dengan misi. Yuk geser pengatur di Lab Simulasi lalu periksa lagi!`;
+            }
+        };
+
+        // --- 9. NAVIGASI TAB & PRESET ---
+        window.switchTab = function(tabName) {
+            const tabs = ['lab', 'materi', 'misi', 'refleksi'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`tab-${t}`);
+                if (section) {
+                    section.classList.toggle('hidden', t !== tabName);
+                }
+            });
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabName;
+                if (isTarget) {
+                    btn.className = 'nav-tab active-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer bg-sky-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+                }
+            });
+        };
+
+        window.jumpToPreset = function(presetKey) {
+            const data = LANDFORMS_DATA[presetKey];
+            if (!data) return;
+            sliderElevation.value = data.presetElev;
+            sliderWater.value = data.presetWater;
+            updateSimulation();
+            switchTab('lab');
+        };
+
+        function updateReflectionSummary() {
+            const names = Array.from(appState.exploredSet).map(k => LANDFORMS_DATA[k].name);
+            document.getElementById('explored-list').textContent = names.join(', ');
+        }
+
+        // --- 10. EVENT LISTENERS ---
+        document.getElementById('btn-start-app').addEventListener('click', () => {
+            landingScreen.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            mainApp.classList.add('flex');
+            updateSimulation();
+        });
+
+        document.getElementById('btn-back-home').addEventListener('click', () => {
+            mainApp.classList.add('hidden');
+            mainApp.classList.remove('flex');
+            landingScreen.classList.remove('hidden');
+        });
+
+        // Modal Petunjuk
+        document.getElementById('btn-open-guide-landing').addEventListener('click', () => guideModal.classList.remove('hidden'));
+        document.getElementById('btn-open-guide-main').addEventListener('click', () => guideModal.classList.remove('hidden'));
+        document.getElementById('btn-close-guide').addEventListener('click', () => guideModal.classList.add('hidden'));
+        document.getElementById('btn-start-from-guide').addEventListener('click', () => {
+            guideModal.classList.add('hidden');
+            landingScreen.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            mainApp.classList.add('flex');
+            updateSimulation();
+        });
+
+        // Navigasi Tab
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchTab(btn.getAttribute('data-tab'));
+            });
+        });
+
+        // Slider & Skenario
+        sliderElevation.addEventListener('input', updateSimulation);
+        sliderWater.addEventListener('input', updateSimulation);
+        selectUsage.addEventListener('change', updateSimulation);
+
+        document.getElementById('btn-reset-sim').addEventListener('click', () => {
+            sliderElevation.value = 100;
+            sliderWater.value = 3;
+            selectUsage.value = 'padi';
+            updateSimulation();
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                jumpToPreset(btn.getAttribute('data-preset'));
+            });
+        });
+
+        // Simpan Refleksi
+        document.getElementById('btn-save-reflection').addEventListener('click', () => {
+            const msg = document.getElementById('reflection-saved-msg');
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 4000);
+        });
+
+        // Inisialisasi Awal
+        renderMateriCards();
+        renderMissions();
+        updateSimulation();
+    </script>
+</body>
+</html>
